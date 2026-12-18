@@ -23,8 +23,8 @@ function questionField(q) {
 function form(box, s) {
   box.innerHTML = html`
     <div class="page-head"><div><h1>${s.title}</h1><p>${s.description || ''} Periode ${fmtDate(s.start_date)} - ${fmtDate(s.end_date)}.</p></div><a class="btn ghost" href="#/undangan">Kembali</a></div>
-    <div class="alert">Setiap alumni hanya dapat mengirim satu respons untuk setiap periode survei.</div>
-    <form id="fill-form" novalidate>
+    <div class="alert narrow">Setiap alumni hanya dapat mengirim satu respons untuk setiap periode survei.</div>
+    <form id="fill-form" class="narrow" novalidate>
       <div class="alert bad" role="alert" id="fill-alert" hidden></div>
       <div class="panel"><h2>Kondisi setelah lulus</h2>
         <div class="field"><label for="employment_status">Status Anda saat ini</label>

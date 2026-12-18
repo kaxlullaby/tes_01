@@ -87,22 +87,22 @@ export async function renderSurveyForm(view, id) {
     <div class="page-head"><div><h1>${survey ? 'Ubah kuesioner' : 'Buat kuesioner'}</h1><p>Satu kuesioner mewakili satu periode survei.</p></div><a class="btn ghost" href="#/kuesioner">Kembali</a></div>
     ${locked ? html`<div class="alert warn">Kuesioner ini sudah memiliki ${survey.response_count} respons. Pertanyaan dikunci agar jawaban yang tersimpan tidak rusak; judul dan periode masih dapat diubah.</div>` : ''}
     ${archived ? html`<div class="alert warn">Kuesioner diarsipkan dan tidak dapat diubah. Pulihkan statusnya terlebih dahulu.</div>` : ''}
-    <form id="survey-form" novalidate>
-      <div class="alert bad" role="alert" hidden id="form-alert"></div>
-      <div class="panel">
+    <form id="survey-form" class="split" novalidate>
+      <div class="alert bad" role="alert" hidden id="form-alert" style="grid-column:1/-1;margin:0"></div>
+      <div class="panel"><h2>Periode survei</h2>
         <div class="field"><label for="title">Judul</label><input id="title" name="title" required maxlength="150" value="${survey ? survey.title : ''}" ${archived ? 'disabled' : ''}><span class="err"></span></div>
         <div class="field"><label for="description">Deskripsi (opsional)</label><textarea id="description" name="description" maxlength="500" ${archived ? 'disabled' : ''}>${survey ? survey.description || '' : ''}</textarea><span class="err"></span></div>
-        <div class="row2">
+        <div>
           <div class="field"><label for="start_date">Tanggal mulai</label><input id="start_date" name="start_date" type="date" required value="${survey ? survey.start_date : ''}" ${archived ? 'disabled' : ''}><span class="err"></span></div>
           <div class="field"><label for="end_date">Tanggal selesai</label><input id="end_date" name="end_date" type="date" required value="${survey ? survey.end_date : ''}" ${archived ? 'disabled' : ''}><span class="err"></span></div>
         </div>
+        <div class="head-actions">${archived ? '' : html`<button class="btn" type="submit">Simpan kuesioner</button>`}<a class="btn ghost" href="#/kuesioner">Batal</a></div>
       </div>
       <div class="panel"><h2>Pertanyaan</h2>
         <p class="hint" style="margin-bottom:10px">Status pekerjaan, tempat kerja, dan tanggal mulai kerja sudah selalu ditanyakan. Tambahkan pertanyaan lain di sini.</p>
         <div id="questions">${questions.map((q) => questionRow(q, locked || archived))}</div>
         ${locked || archived ? '' : html`<button type="button" class="btn ghost sm" id="add-q">+ Tambah pertanyaan</button>`}
       </div>
-      <div class="mt head-actions">${archived ? '' : html`<button class="btn" type="submit">Simpan kuesioner</button>`}<a class="btn ghost" href="#/kuesioner">Batal</a></div>
     </form>`;
 
   const form = $('#survey-form', box);

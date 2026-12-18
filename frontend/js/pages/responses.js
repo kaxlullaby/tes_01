@@ -52,7 +52,7 @@ export function renderResponseDetail(view, id) {
         <dt>Status saat ini</dt><dd>${EMPLOYMENT[r.employment_status]}</dd><dt>Tempat kerja</dt><dd>${r.employer || '-'}</dd>
         <dt>Mulai kerja pertama</dt><dd>${fmtDate(r.job_start_date)}</dd><dt>Masa tunggu</dt><dd>${waitText(r)}</dd><dt>Dikirim</dt><dd>${fmtDate(r.submitted_at)}</dd></dl></div>
       <div class="panel"><h2>Jawaban</h2>${r.answers.length
-        ? html`<table class="data"><thead><tr><th>Pertanyaan</th><th>Jawaban</th></tr></thead><tbody>${r.answers.map((a) => html`<tr><td>${a.question_text}</td><td>${a.value}</td></tr>`)}</tbody></table>`
+        ? html`<div class="tablewrap"><table class="data"><thead><tr><th>Pertanyaan</th><th>Jawaban</th></tr></thead><tbody>${r.answers.map((a) => html`<tr><td>${a.question_text}</td><td>${a.value}</td></tr>`)}</tbody></table></div>`
         : emptyBox('Tidak ada jawaban tambahan')}</div>`;
   });
 }

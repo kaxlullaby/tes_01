@@ -1,5 +1,5 @@
 import { api, session } from './api.js';
-import { html, $, $$, toast, esc } from './ui.js';
+import { html, $, $$, toast, setTitle } from './ui.js';
 import { renderLogin } from './pages/login.js';
 import { renderDashboard } from './pages/dashboard.js';
 import { renderCohorts } from './pages/cohorts.js';
@@ -10,48 +10,61 @@ import { renderFillSurvey } from './pages/fill.js';
 import { renderRekap } from './pages/rekap.js';
 import { renderWaiting } from './pages/waiting.js';
 
-// Setiap rute: pola, peran yang boleh membuka, dan fungsi penampil.
+// Setiap rute: pola, peran yang boleh membuka, judul tab, dan fungsi penampil.
 const ROUTES = [
-  { re: /^\/$/, roles: ['prodi', 'alumni'], view: renderDashboard },
-  { re: /^\/angkatan$/, roles: ['prodi'], view: renderCohorts },
-  { re: /^\/kuesioner$/, roles: ['prodi'], view: renderSurveyList },
-  { re: /^\/kuesioner\/baru$/, roles: ['prodi'], view: (c) => renderSurveyForm(c, null) },
-  { re: /^\/kuesioner\/(\d+)\/ubah$/, roles: ['prodi'], view: (c, m) => renderSurveyForm(c, Number(m[1])) },
-  { re: /^\/undangan$/, roles: ['prodi', 'alumni'], view: renderInvitations },
-  { re: /^\/isi\/(\d+)$/, roles: ['alumni'], view: (c, m) => renderFillSurvey(c, Number(m[1])) },
-  { re: /^\/respons$/, roles: ['prodi', 'alumni'], view: renderResponses },
-  { re: /^\/respons\/(\d+)$/, roles: ['prodi', 'alumni'], view: (c, m) => renderResponseDetail(c, Number(m[1])) },
-  { re: /^\/rekap$/, roles: ['prodi'], view: renderRekap },
-  { re: /^\/masa-tunggu$/, roles: ['prodi'], view: renderWaiting },
+  { re: /^\/$/, roles: ['prodi', 'alumni'], title: 'Dashboard', view: renderDashboard },
+  { re: /^\/angkatan$/, roles: ['prodi'], title: 'Angkatan', view: renderCohorts },
+  { re: /^\/kuesioner$/, roles: ['prodi'], title: 'Kuesioner', view: renderSurveyList },
+  { re: /^\/kuesioner\/baru$/, roles: ['prodi'], title: 'Buat kuesioner', view: (c) => renderSurveyForm(c, null) },
+  { re: /^\/kuesioner\/(\d+)\/ubah$/, roles: ['prodi'], title: 'Ubah kuesioner', view: (c, m) => renderSurveyForm(c, Number(m[1])) },
+  { re: /^\/undangan$/, roles: ['prodi', 'alumni'], title: 'Undangan survei', view: renderInvitations },
+  { re: /^\/isi\/(\d+)$/, roles: ['alumni'], title: 'Isi survei', view: (c, m) => renderFillSurvey(c, Number(m[1])) },
+  { re: /^\/respons$/, roles: ['prodi', 'alumni'], title: 'Respons', view: renderResponses },
+  { re: /^\/respons\/(\d+)$/, roles: ['prodi', 'alumni'], title: 'Detail respons', view: (c, m) => renderResponseDetail(c, Number(m[1])) },
+  { re: /^\/rekap$/, roles: ['prodi'], title: 'Rekap', view: renderRekap },
+  { re: /^\/masa-tunggu$/, roles: ['prodi'], title: 'Analisis masa tunggu', view: renderWaiting },
 ];
 
+// Dikelompokkan menurut alur kerja prodi: siapkan survei dulu, lalu baca hasilnya.
 const NAV = {
   prodi: [
-    ['/', 'Dashboard'], ['group', 'Modul'],
-    ['/angkatan', '1. Angkatan'], ['/kuesioner', '2. Kuesioner'], ['/respons', '3. Respons'],
-    ['/rekap', '4. Rekap'], ['/undangan', '5. Undangan Survei'], ['/masa-tunggu', '6. Analisis Masa Tunggu'],
+    ['/', 'Dashboard'],
+    ['group', 'Persiapan'], ['/angkatan', 'Angkatan'], ['/kuesioner', 'Kuesioner'], ['/undangan', 'Undangan Survei'],
+    ['group', 'Hasil'], ['/respons', 'Respons'], ['/rekap', 'Rekap'], ['/masa-tunggu', 'Analisis Masa Tunggu'],
   ],
   alumni: [['/', 'Dashboard'], ['/undangan', 'Undangan Saya'], ['/respons', 'Riwayat Respons']],
 };
 
 const currentPath = () => (location.hash.replace(/^#/, '') || '/').split('?')[0];
 
+function setMenu(open, { restoreFocus = false } = {}) {
+  const sidebar = $('#sidebar');
+  if (!sidebar) return;
+  sidebar.classList.toggle('open', open);
+  $('#scrim').hidden = !open;
+  $('#menu').setAttribute('aria-expanded', String(open));
+  if (open) { const first = $('a', sidebar); if (first) first.focus(); }
+  else if (restoreFocus) $('#menu').focus();
+}
+
 function renderShell(user) {
   const links = NAV[user.role].map(([path, label]) =>
-    path === 'group' ? html`<div class="group">${label}</div>` : html`<a href="#${path}" data-path="${path}">${label}</a>`);
+    path === 'group' ? html`<div class="group" role="presentation">${label}</div>` : html`<a href="#${path}" data-path="${path}">${label}</a>`);
   $('#app').innerHTML = html`
-    <div class="app">
-      <aside class="sidebar" id="sidebar">
-        <div class="brand">TracerAlumni<small>Survei Alumni Program Studi TI</small></div>
-        <nav class="nav" aria-label="Navigasi utama">${links}</nav>
-        <div class="me"><b>${user.name}</b>${user.role === 'prodi' ? 'Program Studi' : 'Alumni'}<br><button id="logout">Keluar</button></div>
-      </aside>
-      <div class="main">
-        <div class="topbar"><button id="menu" aria-label="Buka menu">Menu</button><b>TracerAlumni</b></div>
-        <main class="content" id="view" tabindex="-1"></main>
-      </div>
+    <div class="shell">
+      <header class="site">
+        <button id="menu" class="btn ghost sm menu-btn" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="sidebar">Menu</button>
+        <a class="wordmark" href="#/">TracerAlumni</a>
+        <span class="tag-sim" title="Seluruh nama, NIM, dan angka pada aplikasi ini adalah data simulasi">Data simulasi</span>
+        <div class="who"><span><b>${user.name}</b><small>${user.role === 'prodi' ? 'Prodi' : 'Alumni'}</small></span><button id="logout" class="btn ghost sm">Keluar</button></div>
+      </header>
+      <div class="scrim" id="scrim" hidden></div>
+      <aside class="sidebar" id="sidebar"><nav class="nav" aria-label="Navigasi utama">${links}</nav></aside>
+      <main class="content" id="view"></main>
+      <footer class="site-foot">Program Studi Teknologi Informasi, UIN Antasari Banjarmasin. Seluruh data pada aplikasi ini adalah simulasi.</footer>
     </div>`;
-  $('#menu').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
+  $('#menu').addEventListener('click', () => setMenu(!$('#sidebar').classList.contains('open')));
+  $('#scrim').addEventListener('click', () => setMenu(false, { restoreFocus: true }));
   $('#logout').addEventListener('click', logout);
 }
 
@@ -62,12 +75,19 @@ async function logout() {
   location.hash = '#/login';
 }
 
+// Escape menutup menu mobile bila terbuka (dialog menangani Escape-nya sendiri).
+document.addEventListener('keydown', (e) => {
+  const sidebar = $('#sidebar');
+  if (e.key === 'Escape' && sidebar && sidebar.classList.contains('open')) setMenu(false, { restoreFocus: true });
+});
+
 function route() {
   const path = currentPath();
   const s = session.get();
 
   if (path === '/login') {
     if (s) { location.hash = '#/'; return; }
+    setTitle('Masuk');
     renderLogin($('#app'));
     return;
   }
@@ -80,19 +100,25 @@ function route() {
   }
 
   const view = $('#view');
-  $$('.nav a').forEach((a) => a.classList.toggle('active', a.dataset.path === path || (a.dataset.path !== '/' && path.startsWith(a.dataset.path + '/'))));
-  $('#sidebar').classList.remove('open');
+  $$('.nav a').forEach((a) => {
+    const active = a.dataset.path === path || (a.dataset.path !== '/' && path.startsWith(a.dataset.path + '/'));
+    if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  setMenu(false);
 
   for (const r of ROUTES) {
     const m = r.re.exec(path);
     if (!m) continue;
     if (!r.roles.includes(s.user.role)) {
+      setTitle('Akses ditolak');
       view.innerHTML = html`<div class="state error"><b>Akses ditolak</b>Halaman ini tidak tersedia untuk peran Anda.<div class="mt-s"><a class="btn ghost sm" href="#/">Kembali ke dashboard</a></div></div>`;
       return;
     }
+    setTitle(r.title);
     r.view(view, m, s.user);
     return;
   }
+  setTitle('Halaman tidak ditemukan');
   view.innerHTML = html`<div class="state"><b>Halaman tidak ditemukan</b><a href="#/">Kembali ke dashboard</a></div>`;
 }
 

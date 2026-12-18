@@ -15,6 +15,17 @@ export function html(strings, ...values) {
   return new Safe(out);
 }
 
+// Pesan galat sebuah kolom hilang begitu pengguna mulai memperbaikinya.
+const clearFieldError = (e) => {
+  const field = e.target.closest && e.target.closest('.field.invalid');
+  if (!field) return;
+  field.classList.remove('invalid');
+  const err = field.querySelector('.err');
+  if (err) err.textContent = '';
+};
+document.addEventListener('input', clearFieldError);
+document.addEventListener('change', clearFieldError);
+
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
@@ -59,16 +70,37 @@ export function debounce(fn, ms = 300) {
   return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
 }
 
+const FOCUSABLE = 'a[href],button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex]:not([tabindex="-1"])';
+
+// Dialog: fokus pindah ke dalam dialog, Tab berputar di dalamnya, Escape menutup,
+// dan fokus kembali ke elemen pemicu (R-32).
 export function modal(title, bodyHtml, { wide = false } = {}) {
+  const opener = document.activeElement;
   const overlay = document.createElement('div');
   overlay.className = 'overlay';
-  overlay.innerHTML = html`<div class="modal ${wide ? 'wide' : ''}" role="dialog" aria-modal="true" aria-label="${title}"><h2>${title}</h2><div data-body>${bodyHtml}</div></div>`;
-  const close = () => overlay.remove();
+  overlay.innerHTML = html`<div class="modal ${wide ? 'wide' : ''}" role="dialog" aria-modal="true" aria-label="${title}" tabindex="-1"><h2>${title}</h2><div data-body>${bodyHtml}</div></div>`;
+  const dialog = $('.modal', overlay);
+
+  const close = () => {
+    document.removeEventListener('keydown', onKey, true);
+    overlay.remove();
+    if (opener && opener.isConnected) opener.focus();
+  };
+  function onKey(e) {
+    if (e.key === 'Escape') { e.stopPropagation(); close(); return; }
+    if (e.key !== 'Tab') return;
+    const items = $$(FOCUSABLE, dialog);
+    if (!items.length) { e.preventDefault(); return; }
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  document.addEventListener('keydown', onKey, true);
   overlay.addEventListener('mousedown', (e) => { if (e.target === overlay) close(); });
-  document.addEventListener('keydown', function onKey(e) {
-    if (e.key === 'Escape') { close(); document.removeEventListener('keydown', onKey); }
-  });
   document.body.append(overlay);
+  const first = $$(FOCUSABLE, dialog)[0];
+  (first || dialog).focus();
   return { el: $('[data-body]', overlay), close };
 }
 
@@ -77,7 +109,6 @@ export function confirmDialog(message, confirmLabel = 'Hapus') {
     const m = modal('Konfirmasi', html`<p>${message}</p><div class="foot"><button class="btn ghost" data-no>Batal</button><button class="btn danger" data-yes>${confirmLabel}</button></div>`);
     $('[data-no]', m.el).addEventListener('click', () => { m.close(); resolve(false); });
     $('[data-yes]', m.el).addEventListener('click', () => { m.close(); resolve(true); });
-    $('[data-no]', m.el).focus();
   });
 }
 
@@ -122,6 +153,8 @@ export function bars(rows, { max } = {}) {
 }
 
 export const progress = (pct) => html`<div class="progress"><div class="track"><i style="width:${pct ?? 0}%"></i></div><span>${fmtPct(pct)}</span></div>`;
+
+export const setTitle = (name) => { document.title = name ? `${name} - TracerAlumni` : 'TracerAlumni'; };
 
 export const EMPLOYMENT = { bekerja: 'Bekerja', wirausaha: 'Wirausaha', studi_lanjut: 'Studi lanjut', mencari_kerja: 'Mencari kerja' };
 export const SURVEY_STATUS = { draft: ['Draf', ''], open: ['Dibuka', 'ok'], closed: ['Ditutup', 'warn'], archived: ['Diarsipkan', ''] };

@@ -1,0 +1,45 @@
+Dijalankan: 2026-12-18T08:17:45.363Z
+Peramban: Microsoft Edge (Playwright), Node v24.22.0
+
+LULUS  C01  Login: kirim formulir kosong menandai dua kolom
+LULUS  C02  Login: kata sandi salah menampilkan pesan, tidak masuk
+LULUS  C03  Login: tombol akun simulasi mengisi form, lalu masuk sebagai prodi
+LULUS  C04  Dashboard prodi: kalimat pembuka, daftar tindakan, angka, tabel | Tracer Study 2026 ditutup 44 hari lagi. 16 dari 32 alumni yang diundang belum mengisi.
+LULUS  C05  Dashboard: tautan tindakan "Kirim undangan" menuju halaman Undangan
+LULUS  C06  Navigasi prodi: 7 tautan menuju halaman, judul tab, dan aria-current
+LULUS  C07  Angkatan: daftar memuat 5 angkatan aktif; pencarian "2022" menyisakan 1
+LULUS  C08  Angkatan: filter "Diarsipkan" menampilkan keadaan kosong; "Semua" menampilkan 5
+LULUS  C09  Angkatan: Tambah angkatan, kirim kosong ditolak, lalu simpan 2030
+LULUS  C10  Angkatan: tahun ganda ditolak (409) dengan pesan di dalam dialog; Escape menutup dan fokus kembali ke tombol
+LULUS  C11  Angkatan: Ubah 2030 (isi catatan) tersimpan
+LULUS  C12  Angkatan: Detail 2022 memuat 8 alumni; tombol Tutup menutup dialog
+LULUS  C13  Angkatan: Arsipkan 2030 lalu muncul di filter Diarsipkan; Aktifkan mengembalikan
+LULUS  C14  Angkatan: Hapus angkatan beralumni (2022) ditolak 409 dan data tetap
+LULUS  C15  Angkatan: Hapus 2030, Batal menahan data; konfirmasi menghapus
+LULUS  C16  Alumni: Tambah alumni kosong ditolak; data valid masuk; NIM ganda ditolak
+LULUS  C17  Kuesioner: filter status "Ditutup" hanya memuat 2025; cari "2026" memuat 1
+LULUS  C18  Kuesioner: form baru memvalidasi (kosong, opsi < 2), menghapus baris, lalu menyimpan sebagai Draf
+LULUS  C19  Kuesioner: siklus status Buka, Tutup, Buka kembali, Tutup, Arsipkan, Pulihkan, Buka kembali
+LULUS  C20  Kuesioner: Ubah survei yang sudah punya respons mengunci pertanyaan
+LULUS  C21  Kuesioner: Hapus yang berrespons ditolak 409; hapus draf baru berhasil setelah konfirmasi
+LULUS  C22  Undangan: kirim kosong ditolak; kirim ke Angkatan 2023 berhasil; kirim ulang tidak menggandakan | 4 undangan terkirim; ulang: 0 undangan terkirim, 4 alumni sudah pernah diundang
+LULUS  C23  Undangan: filter angkatan, status, kuesioner, dan pencarian bekerja; pencarian tanpa hasil menampilkan keadaan kosong
+LULUS  C24  Respons: filter kuesioner/angkatan/status/pencarian dan tautan Detail
+LULUS  C25  Rekap: ganti kuesioner memperbarui angka dari API
+LULUS  C26  Masa tunggu: ganti kuesioner dan angkatan memperbarui analisis
+LULUS  C27  Keluar mengembalikan ke login, token dicabut, halaman privat meminta login
+LULUS  C28  Alumni: login, dashboard memuat survei yang menunggu, tautan Isi survei membuka formulir
+LULUS  C29  Alumni: kolom pekerjaan muncul hanya untuk Bekerja/Wirausaha; kirim kosong ditolak; kirim valid tersimpan
+LULUS  C30  Alumni: Undangan Saya menampilkan "Lihat respons"; Riwayat Respons memuat 1 baris
+LULUS  C31  Alumni: halaman admin ditolak di UI dan API (403); respons alumni lain ditolak (403) | API: 403/403/403
+LULUS  C32  Mobile: tidak ada overflow horizontal pada 8 halaman
+LULUS  C33  Mobile: target sentuh tombol/isian/menu minimal 44px pada 4 halaman
+LULUS  C34  Mobile: sidebar tertutup tidak bisa difokus; Menu membuka (aria-expanded, fokus ke tautan pertama)
+LULUS  C35  Mobile: Escape menutup menu dan fokus kembali ke tombol Menu; scrim dan tautan juga menutup
+LULUS  C36  Keyboard: Tab di dalam dialog berputar tanpa keluar; Escape menutup dan fokus kembali
+LULUS  C37  Gerak berkurang: animasi spinner dan transisi mati saat prefers-reduced-motion
+LULUS  C38  Kursor: select, label[for], radio/checkbox menunjukkan pointer; elemen nonaktif not-allowed
+LULUS  C39  Struktur halaman: lang, banner/nav/main/contentinfo, judul tab unik per rute | 12 judul tab berbeda
+LULUS  C40  Konsol: tidak ada galat JavaScript selama seluruh click-through
+
+Ringkasan: 40/40 pemeriksaan lulus

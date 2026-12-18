@@ -4,20 +4,28 @@ import { html, $, toast, checkRequired, showApiErrors } from '../ui.js';
 export function renderLogin(root) {
   delete root.dataset.user;
   root.innerHTML = html`
-    <div class="login-wrap"><div class="login-box">
-      <h1>TracerAlumni</h1>
-      <p class="muted">Masuk untuk mengisi atau mengelola survei alumni.</p>
-      <div id="login-alert" class="mt" hidden></div>
-      <form id="login-form" class="mt" novalidate>
-        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" required><span class="err"></span></div>
-        <div class="field"><label for="password">Kata sandi</label><input id="password" name="password" type="password" autocomplete="current-password" required><span class="err"></span></div>
-        <button class="btn" style="width:100%" type="submit">Masuk</button>
-      </form>
-      <div class="demo">Akun simulasi (data fiktif):<br>
-        Prodi: <button type="button" data-fill="prodi@kampus.test|Prodi123!">prodi@kampus.test</button><br>
-        Alumni: <button type="button" data-fill="alumni@kampus.test|Alumni123!">alumni@kampus.test</button>
-      </div>
-    </div></div>`;
+    <div class="login">
+      <section class="login-id" aria-label="Tentang aplikasi">
+        <div>
+          <h1>TracerAlumni</h1>
+          <p>Survei alumni Program Studi Teknologi Informasi, UIN Antasari Banjarmasin.</p>
+        </div>
+        <small>Seluruh nama, NIM, dan angka pada aplikasi ini adalah data simulasi.</small>
+      </section>
+      <main class="login-form">
+        <h2>Masuk</h2>
+        <div id="login-alert" hidden></div>
+        <form id="login-form" novalidate>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" required><span class="err"></span></div>
+          <div class="field"><label for="password">Kata sandi</label><input id="password" name="password" type="password" autocomplete="current-password" required><span class="err"></span></div>
+          <button class="btn" style="width:100%" type="submit">Masuk</button>
+        </form>
+        <div class="demo">Akun simulasi, klik untuk mengisi formulir:<br>
+          Prodi: <button type="button" data-fill="prodi@kampus.test|Prodi123!">prodi@kampus.test</button><br>
+          Alumni: <button type="button" data-fill="alumni@kampus.test|Alumni123!">alumni@kampus.test</button>
+        </div>
+      </main>
+    </div>`;
 
   const form = $('#login-form');
   const alertBox = $('#login-alert');
