@@ -1,0 +1,17 @@
+Dijalankan: 2026-12-18T03:44:05.175Z
+Peramban: Microsoft Edge (Playwright), Node v24.22.0
+
+LULUS  1. Prodi login dan melihat dashboard
+LULUS  2a. Kuesioner dibuat (draf)
+LULUS  2b. Survei dibuka
+LULUS  2c. Undangan dikirim ke angkatan 2022 | 8 undangan terkirim
+LULUS  3. Alumni menerima undangan di dashboard
+LULUS  4a. Validasi formulir menandai kolom wajib
+LULUS  4b/5. Respons valid tersimpan dan detailnya tampil
+LULUS  7. Respons kedua pada periode sama ditolak (409) | Anda sudah mengisi survei ini pada periode yang sama
+LULUS  Alumni ditolak membuka halaman admin
+LULUS  6a. Prodi melihat respons survei baru
+LULUS  6b. Rekap angkatan 2022: 8 diundang, 1 mengisi | 2022 8 8 1 7 12,5%
+LULUS  Tidak ada galat JavaScript di konsol
+
+Ringkasan: 12/12 langkah lulus

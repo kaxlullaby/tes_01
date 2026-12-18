@@ -1,0 +1,12 @@
+{
+  "name": "tracer-alumni-ui-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pengujian antarmuka (black box) TracerAlumni dengan Playwright",
+  "scripts": {
+    "test": "node run-ui-tests.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}
