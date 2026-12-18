@@ -34,7 +34,7 @@ Bukti: `testing/evidence/antislop/` (screenshot dan `hasil-clickthrough.txt`), s
 
 - R-02 LULUS: tidak ada em dash di berkas `frontend/` (grep kosong).
 - R-03 LULUS: tanpa overflow pada 8 halaman di 390px, target sentuh >= 44px (C32, C33).
-- R-25 LULUS: kontras terendah 4,72:1 pada palet lama; palet baru dihitung ulang saat penulisan (tinta `#1e1a15`, redaman `#5f5748` di atas kertas `#f5f0e6`, putih di atas aksen `#9c3a12`).
+- R-25 LULUS: 19 pasangan teks dihitung dengan rumus WCAG, seluruhnya di atas 4,5:1 (terendah 5,69:1, redaman di sidebar); angka fokus aksen 6,11:1 (syarat teks besar 3:1). Garis tepi isian awalnya 2,64:1 (di bawah 3:1 untuk komponen UI), dinaikkan menjadi 4,16:1 (`--field:#857a64`).
 - R-26/R-35 LULUS: click-through 40 pemeriksaan, 0 galat konsol (C40).
 - R-27 LULUS: setiap daftar punya keadaan memuat, kosong, dan galat (terlihat pada C08, C23, C24).
 - R-32/R-39 LULUS: C34 sampai C39.
@@ -44,6 +44,6 @@ Bukti: `testing/evidence/antislop/` (screenshot dan `hasil-clickthrough.txt`), s
 
 ## Belum diverifikasi / keterbatasan
 
-- Kontras palet baru **dihitung manual saat desain, belum diukur dengan alat** pada setiap kombinasi warna status. Pemeriksaan ulang otomatis dijadwalkan pada Tahap 5.
+- Kontras dihitung dengan skrip rumus WCAG pada pasangan warna yang didefinisikan di CSS, bukan diukur dari piksel hasil render dengan alat audit. Pengukuran dengan alat dijadwalkan pada Tahap 5.
 - Hanya diuji di Microsoft Edge (Chromium). Firefox dan Safari belum dicoba.
 - Tabel lebar di ponsel digulir horizontal di dalam kontainer; kolom aksi paling kanan perlu digeser.

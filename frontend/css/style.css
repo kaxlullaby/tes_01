@@ -1,7 +1,7 @@
 /* Lihat frontend/DESIGN.md untuk arah dan alasan tiap keputusan. */
 :root{
   --paper:#f5f0e6;--paper-d:#ece5d6;--surface:#fffdf7;
-  --ink:#1e1a15;--muted:#5f5748;--line:#d8cfbd;--field:#a89d86;
+  --ink:#1e1a15;--muted:#5f5748;--line:#d8cfbd;--field:#857a64;
   --accent:#9c3a12;--accent-d:#7d2c0b;--accent-l:#f4e1d4;
   --ok:#1f5f3a;--ok-l:#e1efe3;--warn:#7a5200;--warn-l:#f7ebc8;--bad:#9b2222;--bad-l:#f6dcd9;--info:#274a78;--info-l:#e0e8f3;
   --serif:Cambria,"Iowan Old Style","Palatino Linotype",Georgia,serif;
