@@ -16,7 +16,7 @@ Bukti: `testing/evidence/antislop/` (screenshot dan `hasil-clickthrough.txt`), s
 | 9 | Selesai | Label **Data simulasi** permanen di header, catatan di footer dan halaman login. | C39 |
 | 10 | Selesai | Serif (Cambria dan cadangan) untuk judul dan angka, sans sistem untuk isi; alasan tertulis di `DESIGN.md`. | `DESIGN.md` |
 | 11 | Selesai | Satu aksen terakota (tombol utama, angka fokus, penanda halaman aktif). Batang grafik, progres, dan tombol sekunder memakai tinta. | `DESIGN.md`, screenshot |
-| 12 | Selesai | Identitas "buku besar": kertas krem, garis aturan tebal dan ganda, serif, radius 2px, lencana persegi. Tidak ada kartu berbayang. | screenshot |
+| 12 | Selesai | Identitas kertas, serif, dan ruang: kertas krem, huruf serif, radius 2px, lencana persegi. Setelah umpan balik "terlalu banyak garis", pemisah diganti perbedaan warna latar dan jarak; garis hanya tersisa antarbaris tabel dan tepi isian formulir. | screenshot |
 | 13 | Selesai | Dashboard prodi: kalimat pembuka (sisa hari dan jumlah belum mengisi), daftar "Perlu tindakan" dari data nyata, lalu angka dan tabel. | C04, C05 |
 | 14 | Selesai | Komposisi berbeda per jenis halaman: tabel penuh lebar, formulir dua kolom, pengisian satu kolom sempit, dashboard asimetris, login dua kolom. | screenshot |
 | 15 | Selesai | Navigasi dikelompokkan Persiapan dan Hasil, tanpa nomor, `aria-current` pada halaman aktif. Catatan: sidebar tidak punya mode ciut, jadi bagian "penanda bertahan saat ciut" tidak berlaku. | C06 |
@@ -47,3 +47,7 @@ Bukti: `testing/evidence/antislop/` (screenshot dan `hasil-clickthrough.txt`), s
 - Kontras dihitung dengan skrip rumus WCAG pada pasangan warna yang didefinisikan di CSS, bukan diukur dari piksel hasil render dengan alat audit. Pengukuran dengan alat dijadwalkan pada Tahap 5.
 - Hanya diuji di Microsoft Edge (Chromium). Firefox dan Safari belum dicoba.
 - Tabel lebar di ponsel digulir horizontal di dalam kontainer; kolom aksi paling kanan perlu digeser.
+
+## Revisi berdasarkan umpan balik pengguna
+
+"Terlalu banyak garis": garis ganda header dan judul halaman, garis tebal pembuka bagian, pembatas antarkolom angka, garis sidebar dan footer, garis tepi lencana, peringatan, dan kartu pertanyaan, serta penanda samping pada menu aktif dihapus. Tombol aksi di tabel menjadi teks bergaris bawah (bukan kotak). Click-through diulang: 40/40 lulus.

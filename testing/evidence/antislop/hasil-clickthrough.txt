@@ -1,4 +1,4 @@
-Dijalankan: 2026-12-18T08:17:45.363Z
+Dijalankan: 2026-12-18T08:24:16.823Z
 Peramban: Microsoft Edge (Playwright), Node v24.22.0
 
 LULUS  C01  Login: kirim formulir kosong menandai dua kolom

@@ -6,14 +6,14 @@ Dial dipilih dari konteksnya: alat kerja institusi, dibuka untuk membaca dan mem
 
 ## Identitas (motif yang diulang)
 
-**Garis aturan buku besar.** Setiap bagian dibuka dengan garis tebal tinta, tabel memakai garis tipis antarbaris, dan header halaman ditutup garis ganda seperti kop dokumen. Tidak ada kartu berkotak, bayangan, atau latar berwarna sebagai pemisah. Alasan: data tabular dan angka adalah isi utama; garis menyusunnya tanpa menambah beban visual.
+**Kertas, serif, dan ruang.** Identitas dibawa oleh warna kertas hangat, huruf serif untuk judul dan angka besar, dan jarak yang lapang antarbagian. Pemisah memakai **perbedaan warna latar dan jarak, bukan garis**: sidebar berlatar lebih gelap dari halaman, bagian dipisah ruang kosong, angka statistik berdiri tanpa kotak. Satu-satunya garis yang tersisa adalah garis tipis antarbaris tabel (untuk menelusuri baris) dan garis tepi isian formulir (batas komponen, kontras minimal 3:1).
 
 ## Warna (2 inti + 1 aksen)
 
 | Peran | Nilai | Alasan |
 |---|---|---|
 | Kertas | `#f5f0e6` (latar), `#fffdf7` (permukaan isian) | Hangat dan tidak menyilaukan untuk membaca lama; membedakan dari putih-abu bawaan. |
-| Tinta | `#1e1a15` | Teks, garis tebal, batang grafik, tombol sekunder. Kontras tertinggi. |
+| Tinta | `#1e1a15` | Teks, batang grafik, tombol sekunder. Kontras tertinggi. |
 | **Aksen** | `#9c3a12` (terakota) | Satu-satunya warna: tombol aksi utama, angka fokus pada dashboard, penanda halaman aktif. Dipakai hanya pada momen keputusan. |
 | Status | hijau, kuning, merah, biru tua redup | Bukan palet; hanya menandai status nyata (dibuka, ditutup, galat, info). |
 
@@ -41,7 +41,7 @@ Grafik batang memakai tinta, bukan aksen, agar aksen tetap bermakna.
 
 ## Navigasi
 
-Dikelompokkan menurut alur kerja prodi: **Persiapan** (Angkatan, Kuesioner, Undangan Survei) lalu **Hasil** (Respons, Rekap, Analisis Masa Tunggu). Tanpa nomor; urutan modul PDF tidak relevan bagi pengguna. Halaman aktif ditandai tebal, garis aksen, dan `aria-current`.
+Dikelompokkan menurut alur kerja prodi: **Persiapan** (Angkatan, Kuesioner, Undangan Survei) lalu **Hasil** (Respons, Rekap, Analisis Masa Tunggu). Tanpa nomor; urutan modul PDF tidak relevan bagi pengguna. Halaman aktif ditandai latar terang, huruf tebal berwarna aksen gelap, dan `aria-current`.
 
 ## Konten
 
